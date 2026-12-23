@@ -31,7 +31,7 @@ env:
 jobs:
   lint:
     name: Lint & vet
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     steps:
       - uses: actions/checkout@v6
 
@@ -64,7 +64,7 @@ jobs:
 
   unit:
     name: Unit tests & coverage floor
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     steps:
       - uses: actions/checkout@v6
 
@@ -81,7 +81,7 @@ jobs:
 
   race:
     name: Unit tests (race detector)
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     # Non-blocking while existing races are burned down (plan H2: two weeks).
     # To make it gate merges, delete this line and move `race` from ADVISORY to
     # the required set in the ci-ok job below.
@@ -99,7 +99,7 @@ jobs:
 
   postgres:
     name: PostgreSQL e2e
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     # Best-effort for two weeks (decision D22), then required: delete this line
     # and move `postgres` from ADVISORY to the required set in ci-ok.
     continue-on-error: true
@@ -201,7 +201,7 @@ jobs:
 
   cross-compile:
     name: Cross-compile ${{ matrix.goos }}/${{ matrix.goarch }}
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     # The shipped matrix includes windows/amd64, but every other job here runs
     # natively on linux or darwin, so nothing else would notice a unix-only
     # import (a bare syscall call, an os/exec of `bash`) until release day. This
@@ -280,7 +280,7 @@ jobs:
 
   coverage-report:
     name: Combined coverage (report only)
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     # Report-only: this never gates a merge. The enforced floor lives in the
     # unit job above (coverage-gate over the -short unit profile). This job
     # folds in the no-Docker e2e tier so the headline number reflects code
@@ -308,7 +308,7 @@ jobs:
 
   govulncheck:
     name: Vulnerability scan
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     # Informational: advisories can appear without any code change, so a finding
     # here should prompt a triage rather than hard-fail every unrelated PR.
     continue-on-error: true
@@ -326,7 +326,7 @@ jobs:
 
   sbom:
     name: SBOM (CycloneDX)
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     # Informational supply-chain artifact, not a gate. syft reads go.mod
     # directly, so this needs neither a build nor the embedded jstangle binaries.
     continue-on-error: true
@@ -342,7 +342,7 @@ jobs:
 
   dependency-review:
     name: Dependency review
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     # Diffs the dependency graph against the PR base for known-vulnerable or
     # license-incompatible additions; only meaningful on pull requests, so it
     # is skipped while CI is manual-only.
@@ -368,7 +368,7 @@ jobs:
     name: ci-ok
     if: always()
     needs: [lint, unit, race, postgres, macos, cross-compile, windows-smoke]
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     steps:
       - name: Check job results
         env:
