@@ -99,7 +99,7 @@ jobs:
             arch: amd64
           - runner: ubuntu-24.04-arm
             arch: arm64
-    runs-on: ${{ matrix.runner == 'ubuntu-latest' && vars.CI_LINUX_RUNNER || matrix.runner == 'ubuntu-24.04' && vars.CI_LINUX_RUNNER || matrix.runner == 'ubuntu-24.04-arm' && vars.CI_LINUX_RUNNER && 'blacksmith-4vcpu-ubuntu-2404-arm' || matrix.runner }}
+    runs-on: ${{ matrix.runner == 'ubuntu-latest' && vars.CI_LINUX_RUNNER || matrix.runner == 'ubuntu-24.04' && vars.CI_LINUX_RUNNER || matrix.runner == 'ubuntu-24.04-arm' && vars.CI_LINUX_RUNNER_ARM || matrix.runner }}
     steps:
       - uses: actions/download-artifact@v4
         with:
@@ -192,7 +192,7 @@ jobs:
             arch: amd64
           - runner: ubuntu-24.04-arm
             arch: arm64
-    runs-on: ${{ matrix.runner == 'ubuntu-latest' && vars.CI_LINUX_RUNNER || matrix.runner == 'ubuntu-24.04' && vars.CI_LINUX_RUNNER || matrix.runner == 'ubuntu-24.04-arm' && vars.CI_LINUX_RUNNER && 'blacksmith-4vcpu-ubuntu-2404-arm' || matrix.runner }}
+    runs-on: ${{ matrix.runner == 'ubuntu-latest' && vars.CI_LINUX_RUNNER || matrix.runner == 'ubuntu-24.04' && vars.CI_LINUX_RUNNER || matrix.runner == 'ubuntu-24.04-arm' && vars.CI_LINUX_RUNNER_ARM || matrix.runner }}
     steps:
       - uses: actions/download-artifact@v4
         with:
