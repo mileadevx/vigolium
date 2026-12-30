@@ -27,7 +27,7 @@ concurrency:
 
 jobs:
   prepare:
-    runs-on: [self-hosted, linux, x64]
+    runs-on: ${{ vars.CI_LINUX_RUNNER || 'ubuntu-latest' }}
     outputs:
       version: ${{ steps.version.outputs.version }}
     steps:
@@ -95,11 +95,11 @@ jobs:
     strategy:
       matrix:
         include:
-          - runner: self-hosted
+          - runner: ubuntu-24.04
             arch: amd64
           - runner: ubuntu-24.04-arm
             arch: arm64
-    runs-on: ${{ matrix.runner }}
+    runs-on: ${{ matrix.runner == 'ubuntu-latest' && vars.CI_LINUX_RUNNER || matrix.runner == 'ubuntu-24.04' && vars.CI_LINUX_RUNNER || matrix.runner == 'ubuntu-24.04-arm' && vars.CI_LINUX_RUNNER && 'blacksmith-4vcpu-ubuntu-2404-arm' || matrix.runner }}
     steps:
       - uses: actions/download-artifact@v4
         with:
@@ -165,7 +165,7 @@ jobs:
 
   nix:
     needs: prepare
-    runs-on: [self-hosted, linux, x64]
+    runs-on: ${{ vars.CI_LINUX_RUNNER || 'ubuntu-24.04' }}
     steps:
       - uses: actions/download-artifact@v4
         with:
@@ -188,11 +188,11 @@ jobs:
     strategy:
       matrix:
         include:
-          - runner: self-hosted
+          - runner: ubuntu-24.04
             arch: amd64
           - runner: ubuntu-24.04-arm
             arch: arm64
-    runs-on: ${{ matrix.runner }}
+    runs-on: ${{ matrix.runner == 'ubuntu-latest' && vars.CI_LINUX_RUNNER || matrix.runner == 'ubuntu-24.04' && vars.CI_LINUX_RUNNER || matrix.runner == 'ubuntu-24.04-arm' && vars.CI_LINUX_RUNNER && 'blacksmith-4vcpu-ubuntu-2404-arm' || matrix.runner }}
     steps:
       - uses: actions/download-artifact@v4
         with:
@@ -222,7 +222,7 @@ jobs:
   attach:
     if: inputs.attach_release_assets
     needs: [prepare, linux, windows, nix]
-    runs-on: [self-hosted, linux, x64]
+    runs-on: ${{ vars.CI_LINUX_RUNNER || 'ubuntu-latest' }}
     permissions:
       contents: write
     steps:
